@@ -16,6 +16,7 @@ The repository targets microcontroller platforms including the **Raspberry Pi Pi
 | 🚥 **4-Way Traffic Light Controller** | Finite State Machine (FSM), emergency vehicle handling, interrupt-driven events | [View Source](./FreeRTOS_Traffic_Light.c) |
 | 🔋 **EV Battery Management System** | State of Charge (SoC) estimation, coulomb counting, 8-cell passive balancing | [View Source](./FreeRTOS_EV_BMS_Controller.c) |
 | 🛸 **Autonomous UAV Flight Computer** | Quaternion-based filtering, 1 kHz estimation loop, 400 Hz PID control | [View Source](./FreeRTOS_UAV_Flight_Controller.c) |
+| 🚁 **AeroRTOS-FC Quadcopter Flight Controller** | Modular 3,188-line STM32/FreeRTOS firmware: ICM-42688-P, BMP388, IST8310, u-blox GPS, CRSF, DShot600, EKF, Cascaded PID, MAVLink, Blackbox | [View Project](./drone-freertos-fc/README.md) |
 | ⚡ **Industrial Smart Grid Gateway** | Modbus RTU, CANopen, lock-free ring buffer, EEPROM management, UART CLI | [View Source](./FreeRTOS_Industrial_Smart_Grid_Gateway.c) |
 
 ---
@@ -36,6 +37,21 @@ The **Industrial Smart Grid Gateway** is the flagship project in this repository
 > **Implementation note:** The flagship source file is reported as 1,026 lines. See the linked source for the full implementation details.
 
 [**Explore the Smart Grid Gateway source code →**](./FreeRTOS_Industrial_Smart_Grid_Gateway.c)
+
+---
+
+## 🚁 Modular Quadcopter Flight Controller (`drone-freertos-fc/`)
+
+**AeroRTOS-FC** is a full multi-module, 3,188-line **FreeRTOS** quadcopter flight controller firmware targeting ARM Cortex-M4F / Cortex-M7 (STM32F4/F7/H7) platforms.
+
+### Highlights
+
+- **6 Concurrent FreeRTOS Tasks:** 1 kHz IMU/PID/Mixer/DShot loop, 250 Hz CRSF RC receiver, 50 Hz Baro/GPS navigation, 50 Hz FSM & hardware watchdog supervision, 100 Hz blackbox flash logger, and 20 Hz MAVLink telemetry.
+- **Sensor & Actuator Drivers:** ICM-42688-P SPI IMU, BMP388 I2C barometer, IST8310 3-axis magnetometer (tilt-compensated heading), u-blox UBX `NAV-PVT` GPS, ExpressLRS/CRSF receiver, and DShot600 DMA ESC output.
+- **Estimation & Control:** Quaternion Mahony AHRS with accelerometer gating, 2-state vertical altitude Kalman filter, 2nd-order Biquad notch/LPF filter bank, cascaded Angle + Rate PID with PT1 D-term filtering & TPA, and Quad-X airmode desaturating mixer.
+- **Safety & Diagnostics:** Pre-arm checks, battery cell monitor, failsafe landing / RTH fallback, MAVLink telemetry frames, ring-buffer blackbox logger, and interactive UART CLI.
+
+[**Explore AeroRTOS-FC documentation & source →**](./drone-freertos-fc/README.md)
 
 ---
 
@@ -70,7 +86,13 @@ FreeRTOS-Projects/
 ├── FreeRTOS_Traffic_Light.c
 ├── FreeRTOS_EV_BMS_Controller.c
 ├── FreeRTOS_UAV_Flight_Controller.c
-└── FreeRTOS_Industrial_Smart_Grid_Gateway.c
+├── FreeRTOS_Industrial_Smart_Grid_Gateway.c
+└── drone-freertos-fc/
+    ├── include/
+    ├── drivers/
+    ├── flight/
+    ├── system/
+    └── src/
 ```
 
 > VS Code IntelliSense configuration is provided through `.vscode/c_cpp_properties.json`.
